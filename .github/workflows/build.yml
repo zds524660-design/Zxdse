@@ -1,11 +1,10 @@
-name: zip-build
+name: build
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o SimplePipes-source.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,3 +19,5 @@ jobs:
         with:
           name: simplepipes
           path: build/libs/*.jar
+
+
